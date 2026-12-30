@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up JDK ${{ env.java_version }}-${{ env.java_distribution }}
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           # We need a recent version of Java with jpackage included.
           java-version: ${{ env.java_version }}
@@ -36,7 +36,7 @@ jobs:
           distribution: ${{ env.java_distribution }}
 
       # for npm
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -63,7 +63,7 @@ jobs:
           ONE_PASSWORD_SECRET_REFERENCES: ${{ vars.ONE_PASSWORD_SECRET_REFERENCES }}
 
       - name: Send a notification to mobility-feed-api
-        uses: peter-evans/repository-dispatch@v4.0.1
+        uses: peter-evans/repository-dispatch@v4.0.2
         with:
           token: ${{ env.GITHUB_GENERIC_ACTION_CREDENTIALS }}
           repository: MobilityData/mobility-feed-api
